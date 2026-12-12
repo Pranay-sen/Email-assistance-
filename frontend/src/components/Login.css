@@ -1,0 +1,190 @@
+.auth-layout {
+  display: grid;
+  grid-template-columns: minmax(24rem, .96fr) minmax(0, 1.04fr);
+  min-height: 100vh;
+  min-height: 100svh;
+  padding: 1rem;
+  color: var(--ink);
+  background: #fbfcf9;
+}
+
+.auth-workspace {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  padding: 1.6rem clamp(1.5rem, 4vw, 4.8rem);
+}
+.auth-brandbar { display: flex; align-items: center; }
+.auth-brandbar .hawk-brand { font-size: 1.38rem; }
+.auth-center {
+  flex: 1;
+  display: grid;
+  align-items: center;
+  justify-items: center;
+  padding: clamp(2.5rem, 8vh, 6rem) 0;
+}
+.auth-sheet { width: min(100%, 22.5rem); }
+.auth-sheet h1 {
+  font: normal 400 clamp(2.5rem, 3.8vw, 3.7rem)/1.07 "Instrument Serif", Georgia, "Times New Roman", serif;
+  letter-spacing: -.062em;
+  color: #182d24;
+}
+.auth-description { font-size: 1rem; line-height: 1.55; color: var(--muted); margin-top: .8rem; }
+.hawk-auth-form { display: grid; gap: 1.15rem; margin-top: 2.4rem; }
+.hawk-auth-form label, .auth-password {
+  display: grid; gap: .45rem;
+  font-size: .875rem; font-weight: 600; line-height: 1.4;
+}
+.hawk-auth-form input {
+  appearance: none; width: 100%; min-width: 0; height: 2.95rem;
+  padding: .65rem .85rem;
+  border: 1px solid #b7c3b8; border-radius: .42rem;
+  background: #fff;
+  color: var(--ink); font-size: 1rem; font-weight: 400;
+}
+.hawk-auth-form input:focus { border-color: var(--accent); outline: 2px solid #41927a; outline-offset: 1px; }
+.hawk-auth-form input::placeholder { color: #68756d; opacity: 1; }
+.auth-password-input { position: relative; }
+.auth-password-input input { padding-right: 3rem; }
+.auth-show-password {
+  position: absolute; right: .2rem; top: .12rem; bottom: .12rem;
+  display: grid; place-items: center; width: 2.55rem; padding: 0;
+  border: 0; border-radius: .3rem; background: transparent; color: #55695c;
+}
+.auth-show-password:hover { background: #edf3eb; }
+.auth-show-password:focus-visible { outline-offset: -3px; }
+.auth-submit {
+  min-height: 2.95rem; margin-top: .35rem;
+  border: 1px solid var(--accent); border-radius: .42rem;
+  background: var(--accent); color: #fff;
+  font-weight: 600; font-size: .975rem;
+}
+.auth-submit:hover:not(:disabled) { background: #103e32; }
+.auth-submit:disabled { opacity: .7; }
+.auth-switch {
+  margin-top: 1.65rem; padding-top: 1.5rem;
+  border-top: 1px solid var(--line);
+  color: var(--muted); font-size: .9rem;
+}
+.auth-switch a, .auth-resend {
+  color: var(--accent); text-decoration: underline; text-decoration-color: #9eafa5;
+  text-underline-offset: .18em; font-weight: 600;
+}
+.auth-switch a:hover, .auth-resend:hover { text-decoration-color: currentColor; }
+.auth-resend { justify-self: start; border: 0; background: transparent; padding: .35rem 0; font-size: .875rem; }
+.auth-error, .auth-notice {
+  border-left: 3px solid #4d806c; background: #e9f0e8; color: #254c3d;
+  padding: .65rem .85rem; font-size: .875rem; overflow-wrap: anywhere;
+}
+.auth-error { border-color: #a74636; background: #fbede8; color: #802f23; }
+.auth-foot { display: flex; align-items: center; gap: .45rem; color: #5d6d63; font-size: .8125rem; }
+
+.postal-scene {
+  position: relative; min-height: 32rem; overflow: hidden; isolation: isolate;
+  display: grid; place-items: center; container-type: inline-size;
+  border-radius: .85rem; background: #245c47;
+  background-image: radial-gradient(ellipse at 19% 23%, #48775b, transparent 68%),
+    linear-gradient(120deg, #33664d, #1b4a39 72%, #153e33);
+}
+.postal-scene::before {
+  content: ''; pointer-events: none; position: absolute; inset: 0;
+  background: repeating-linear-gradient(102deg, #cbe3b906 0 1px, transparent 1px 3px),
+    repeating-linear-gradient(9deg, #112d250a 0 1px, transparent 1px 3px);
+}
+.postal-scene::after {
+  content: ''; width: 130%; aspect-ratio: 1; position: absolute; bottom: 58%; right: 38%;
+  border: 1px solid #d3dfc52b; border-radius: 50%;
+  box-shadow: 0 0 0 2.5rem #ffffff03, 0 0 0 calc(2.5rem + 1px) #d3dfc51c;
+  z-index: -1;
+}
+.postal-stack {
+  position: relative; width: 85%; aspect-ratio: 1.17;
+  font-size: clamp(.6rem, 2.2cqw, 1.3rem);
+  transform: translate(0, 2%) rotate(-3deg);
+}
+.postal-back-envelope, .postal-letter, .postal-envelope {
+  position: absolute; border-radius: .25em;
+  box-shadow: .2em .4em .3em #172f2330, .65em 1.65em 1.6em #10291f60;
+}
+.postal-back-envelope {
+  inset: 18% 9% 11% 11%; transform: rotate(-17deg);
+  background: #e0c29e; overflow: hidden; border: 1px solid #d7bf9e;
+}
+.postal-back-envelope > span {
+  position: absolute; left: 8%; right: 8%; top: -57%; height: 103%;
+  transform: rotate(-41deg) skew(7deg, 7deg); background: #ecd5b4;
+  box-shadow: 0 1px 2px #8a765e; border-radius: .6em;
+}
+.postal-letter {
+  inset: 3% 8% 27% 21%; transform: rotate(11deg);
+  border: 1px solid #e4e2cd;
+  background: repeating-linear-gradient(94deg, #78756708 0 1px, transparent 1px 3px), #efeee2;
+  padding: 1.7em 2em;
+}
+.letter-crest { width: 2.65em; color: #718673; }
+.letter-crest svg { width: 100%; height: auto; }
+.letter-lines { margin: 1.5em 0; }
+.letter-lines i, .recipient-lines i {
+  display: block; margin: .6em 0; height: .1em; border-radius: 2em; background: #9b9e8a;
+}
+.letter-lines i { width: 66%; opacity: .65; }
+.letter-lines i:nth-child(2) { width: 82%; }
+.letter-lines i:nth-child(3) { width: 52%; }
+.postal-envelope {
+  inset: 32% 3% 7% 10%; transform: rotate(-7deg); overflow: hidden;
+  background: repeating-linear-gradient(2deg, #a99d7e05 0 1px, transparent 1px 3px),
+    linear-gradient(135deg, #fffcf0, #ede6cf); border: 1px solid #eee5cb;
+}
+.postal-stamp {
+  position: absolute; top: 10%; right: 8%; width: 19%; height: 38%; padding: .44em;
+  background: #f9efd7;
+  mask: linear-gradient(#000 0 0) center / calc(100% - .45em) calc(100% - .45em) no-repeat,
+    radial-gradient(circle, #000 67%, transparent 71%) -.05em -.05em / .56em .56em round;
+  transform: rotate(4deg);
+}
+.postal-stamp > div {
+  width: 100%; height: 100%; display: grid; place-items: center; border: 1px solid #dcd4ae;
+  background: repeating-linear-gradient(135deg, #345f49 0 1px, transparent 1px 3px), #678066;
+  outline: 1px solid #809275; outline-offset: -.26em; color: #305d46;
+}
+.postal-stamp svg { width: 62%; height: auto; transform: rotate(-6deg); }
+.postal-stamp svg rect { fill: transparent; }
+.postal-stamp svg path { fill: #f1e6c6; }
+.postmark {
+  position: absolute; top: 16%; right: 21%; width: 21%; aspect-ratio: 1;
+  display: grid; place-content: center; gap: .28em;
+  transform: rotate(-19deg); border: .13em solid #626d589c; border-radius: 50%;
+  outline: 1px solid #626d588e; outline-offset: -.48em;
+  color: #5e6b55; opacity: .88;
+}
+.postmark span { font: 700 .57em/1.3 "Courier New", monospace; letter-spacing: .1em; }
+.postmark i { height: .13em; width: 65%; justify-self: center; background: #626d5899; }
+.postmark-trails { position: absolute; right: -2%; top: 24%; width: 24%; transform: rotate(-3deg); }
+.postmark-trails i { display: block; height: .5em; border-top: .08em solid #616d559c; border-radius: 48%; }
+.recipient-lines { position: absolute; left: 17%; top: 53%; width: 47%; transform: rotate(-2deg); }
+.recipient-lines i { width: 87%; height: .11em; background: #888b7569; }
+.recipient-lines i:first-child { width: 51%; background: #767c6590; }
+.recipient-lines i:last-child { width: 69%; }
+.postal-stripes {
+  position: absolute; inset: auto 0 0; height: .45em; opacity: .85;
+  background: repeating-linear-gradient(125deg, #526e5a 0 1em, transparent 1em 1.9em,
+    #be6e52 1.9em 2.9em, transparent 2.9em 3.8em);
+}
+
+@media (max-width: 860px) {
+  .auth-layout { grid-template-columns: minmax(20rem, 1.15fr) minmax(0, 1fr); }
+  .auth-workspace { padding-inline: 1.25rem; }
+  .postal-stack { width: 95%; }
+}
+@media (max-width: 680px) {
+  .auth-layout { display: block; padding: 0; }
+  .postal-scene { display: none; }
+  .auth-workspace { min-height: 100vh; min-height: 100svh; padding: 1.5rem clamp(1.25rem, 7vw, 3rem); }
+  .auth-center { padding: 3rem 0; }
+  .auth-sheet h1 { font-size: 2.8rem; }
+}
+@media (max-height: 600px) and (min-width: 681px) {
+  .auth-center { padding-block: 1.7rem; }
+  .auth-workspace { padding-block: 1rem; }
+  .postal-scene { min-height: 0; }
+}

@@ -1,0 +1,18 @@
+.App, #root { min-height: 100vh; min-height: 100svh; }
+.hawk-brand {
+  display: inline-flex; align-items: center; gap: .65rem;
+  color: #164f3e;
+  font: 650 1.35rem/1 "Inter", "Segoe UI", sans-serif;
+  letter-spacing: -.055em; white-space: nowrap;
+}
+.hawk-brand svg { flex: none; }
+.hawk-brand > span { color: #193d31; }
+.connection-state {
+  min-height: 100svh; padding: 2rem;
+  display: grid; place-content: center; justify-items: start; gap: 1rem;
+}
+.connection-state p { color: var(--muted); }
+.connection-state button {
+  border: 1px solid var(--accent); border-radius: .4rem; padding: .55rem 1rem;
+  background: var(--accent); color: white; font-weight: 600;
+}
